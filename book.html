@@ -42,8 +42,16 @@
                 <input type="text" id="address" placeholder="Pickup address" required>
 
                 <div class="form-row">
-                    <input type="date" id="date" required>
-                    <input type="time" id="time" required>
+                    <div class="field">
+                        <label for="date">Pickup date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="time">Pickup time</label>
+                        <input type="time" id="time" required>
+                    </div>
+
                 </div>
 
                 <textarea id="notes" placeholder="Notes (optional)"></textarea>
