@@ -615,17 +615,26 @@ body{
 }
 
 .form-success{
-    display: none;
+    display: block;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1rem;
+    margin-bottom: 0;
     background: var(--primary-light);
     color: var(--primary-dark);
-    border: 1px solid var(--primary);
+    border: 1px solid transparent;
     border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.4s ease;
+}
+
+.form-success.show{
+    opacity: 1;
+    max-height: 5rem;
     padding: 1rem;
     margin-bottom: 1rem;
-    font-weight: 600;
-}
-.form-success.show{
-    display: block;
+    border-color: var(--primary);
 }
 
 .book-form input[type="date"],
@@ -649,4 +658,29 @@ body{
         grid-template-columns: 1fr;
         gap: 0;
     }
+}
+
+.btn:disabled{
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.field label{
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.book-form input[type="date"],
+.book-form input[type="time"]{
+    text-align: left;
+    color: var(--text);
+}
+
+.book-form input[type="date"]::-webkit-date-and-time-value,
+.book-form input[type="time"]::-webkit-date-and-time-value{
+    text-align: left;
+    min-height: 1.2em;
 }

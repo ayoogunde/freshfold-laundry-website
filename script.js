@@ -29,13 +29,31 @@ if (orderList){
 const bookForm = document.getElementById('bookForm');
 if (bookForm){
         bookForm.addEventListener('submit', e => {
-        e.preventDefault();
-        document.getElementById('formSuccess').classList.add('show');
+    e.preventDefault();
+
+    const btn = bookForm.querySelector('button[type="submit"]');
+    const msg = document.getElementById('formSuccess');
+
+    btn.disabled = true;
+    btn.textContent = 'Booking...';
+
+    // wait 3 seconds, then show the message
+    setTimeout(() => {
+        msg.classList.add('show');
         localStorage.removeItem('order');
         bookForm.reset();
         orderList.innerHTML = '<p>No items yet.</p>';
         orderTotal.textContent = '₦0';
-    });
+
+        btn.disabled = false;
+        btn.textContent = 'Confirm Pickup';
+
+        // keep the message for 5 seconds, then hide it
+        setTimeout(() => {
+            msg.classList.remove('show');
+        }, 5000);
+    }, 3000);
+});
 }
 
 
